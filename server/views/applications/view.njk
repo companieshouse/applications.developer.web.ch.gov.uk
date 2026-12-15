@@ -84,10 +84,10 @@
               {{ 'Client Id' if key.kind === 'api-client#web' }}
             </dt>
             <dd class="govuk-summary-list__value">
-              <span class="api-value">{{ key.clientId }}</span>
+              <span class="api-value" id="{{ 'client-id-' + loop.index }}">{{ key.clientId }}</span>
             </dd>
             <dd class="govuk-summary-list__actions">
-              <a class="govuk-link" href="#">
+              <a class="govuk-link" href="javascript:void(0);" onclick="{{ "copyToClipboard('client-id-" + loop.index + "', this);" }}">
                 Copy<span class="govuk-visually-hidden">
                   key</span>
               </a>
@@ -106,7 +106,7 @@
                 <a href="javascript:void(0);" onclick={{ "changeFieldSecurity('"+loop.index+"');" }} id={{ loop.index+"-link" }}>Show<span class="govuk-visually-hidden"> key</span></a>
               </p>
               <p class="govuk-body govuk-!-font-size-16 govuk-!-margin-bottom-0">
-                <a class="govuk-link" href="#">Copy<span class="govuk-visually-hidden">key</span>
+                <a class="govuk-link" href="javascript:void(0);" onclick="{{ "copyToClipboard('" + loop.index + "', this);" }}">Copy<span class="govuk-visually-hidden"> key</span>
               </a>
               </p>
             </dd>

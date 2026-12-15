@@ -40,6 +40,32 @@ function showElementById(id) {
   document.getElementById(id).style.visibility = 'visible';
   document.getElementById(id).style.display = 'block';
 }
+function copyToClipboard(sourceId, link) {
+  var source = document.getElementById(sourceId);
+  var text = source.value !== undefined ? source.value : source.textContent.trim();
+  var showCopied = function () {
+    var original = link.innerHTML;
+    link.innerHTML = 'Copied<span class="govuk-visually-hidden"> key</span>';
+    setTimeout(function () {
+      link.innerHTML = original;
+    }, 2000);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(showCopied);
+    return;
+  }
+  var temp = document.createElement('textarea');
+  temp.value = text;
+  temp.setAttribute('readonly', '');
+  temp.style.position = 'absolute';
+  temp.style.left = '-9999px';
+  document.body.appendChild(temp);
+  temp.select();
+  if (document.execCommand('copy')) {
+    showCopied();
+  }
+  document.body.removeChild(temp);
+}
 function changeFieldSecurity(fieldId) {
   var displayType = document.getElementById(fieldId).getAttribute('type');
   var linkId = fieldId + '-link';
