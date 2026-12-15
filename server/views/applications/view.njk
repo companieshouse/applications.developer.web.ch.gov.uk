@@ -173,4 +173,32 @@
   <div class="govuk-!-margin-top-6">
     <a href="/manage-applications/{{ this_data.appId }}/api-key/add/{{ this_data.env }}" class="govuk-button" role="button" draggable="false">Create new key</a>
   </div>
+  <script>
+    function copyToClipboard(sourceId, link) {
+      var source = document.getElementById(sourceId);
+      var text = source.value !== undefined ? source.value : source.textContent.trim();
+      var showCopied = function () {
+        var original = link.innerHTML;
+        link.innerHTML = 'Copied<span class="govuk-visually-hidden"> key</span>';
+        setTimeout(function () {
+          link.innerHTML = original;
+        }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showCopied);
+        return;
+      }
+      var temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      if (document.execCommand('copy')) {
+        showCopied();
+      }
+      document.body.removeChild(temp);
+    }
+  </script>
 {% endblock %}
