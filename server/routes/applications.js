@@ -15,7 +15,7 @@ const validator = new Validator();
 const routeUtils = require(`${serverRoot}/routes/utils`);
 const routeViews = 'applications';
 
-router.get('(/manage-applications)?', (req, res) => {
+router.get(['/', '/manage-applications'], (req, res) => {
   logger.info(`GET request to serve index page: ${req.path}`);
   const oauthToken = Utility.getOAuthToken(req);
   const viewData = routeUtils.createViewData('Application overview', 'application-overview', req);
@@ -106,7 +106,7 @@ router.get('/manage-applications/:appId/view/:env', (req, res) => {
   });
 });
 
-router.get('/manage-applications/:appId/update/:env/:confirm?', (req, res) => {
+router.get('/manage-applications/:appId/update/:env{/:confirm}', (req, res) => {
   logger.info(`GET request to serve update application page: ${req.path}`);
   const id = req.params.appId;
   const env = req.params.env;
